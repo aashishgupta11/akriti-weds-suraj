@@ -57,11 +57,30 @@
   setInterval(updateCountdown, 1000);
 
   /* ------------------------------------------------------------------------
-     2. Soft Ambient Wedding Music Engine
-        Plays assets/wedding-music.mp3 if provided; otherwise gracefully
-        synthesizes a serene, gentle Indian tanpura + soft chime melody
-        inspired by Raga Yaman using the Web Audio API.
+     2. Romantic Indian Wedding Music Engine
+        Plays assets/wedding-music.mp3 if provided; otherwise synthesizes
+        a warm, auspicious Indian bansuri-flute + soft santoor & tanpura
+        arrangement inspired by Raga Bhupali / Yaman (classic wedding mood)
+        with delicate meend glides, gentle vibrato, and soft reverb.
      ------------------------------------------------------------------------ */
+  let reverbNode = null;
+  let melodyTimer = null;
+
+  function createSoftReverb(ctx) {
+    const sampleRate = ctx.sampleRate;
+    const length = Math.floor(sampleRate * 2.4);
+    const impulse = ctx.createBuffer(2, length, sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = impulse.getChannelData(ch);
+      for (let i = 0; i < length; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2.6);
+      }
+    }
+    const conv = ctx.createConvolver();
+    conv.buffer = impulse;
+    return conv;
+  }
+
   function startAmbientSynth() {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) return;
@@ -70,73 +89,173 @@
       audioCtx = new AudioContextClass();
       masterGain = audioCtx.createGain();
       masterGain.gain.value = 0.0;
-      masterGain.connect(audioCtx.destination);
+
+      const dryGain = audioCtx.createGain();
+      dryGain.gain.value = 0.72;
+      const wetGain = audioCtx.createGain();
+      wetGain.gain.value = 0.38;
+
+      reverbNode = createSoftReverb(audioCtx);
+      masterGain.connect(dryGain);
+      masterGain.connect(reverbNode);
+      reverbNode.connect(wetGain);
+      dryGain.connect(audioCtx.destination);
+      wetGain.connect(audioCtx.destination);
     }
 
     if (audioCtx.state === "suspended") {
       audioCtx.resume().catch(() => {});
     }
 
-    // Clear existing oscillators if any
     stopOscillators();
 
-    // Warm tanpura drone in D (Sa = D3 146.83 Hz, Pa = A3 220 Hz, Sa = D4 293.66 Hz)
-    const droneFreqs = [
-      { f: 146.83, g: 0.10, type: "sine" },
-      { f: 220.0, g: 0.05, type: "triangle" },
-      { f: 293.66, g: 0.04, type: "sine" }
+    // Warm Tanpura drone in D (Sa = D3, Pa = A3, Sa = D4) with gentle shimmer
+    const droneFilter = audioCtx.createBiquadFilter();
+    droneFilter.type = "lowpass";
+    droneFilter.frequency.value = 440;
+    droneFilter.connect(masterGain);
+
+    const droneVoices = [
+      { f: 146.83, g: 0.095, type: "triangle" },
+      { f: 146.98, g: 0.04, type: "sine" },
+      { f: 220.0, g: 0.055, type: "sine" },
+      { f: 293.66, g: 0.032, type: "sine" }
     ];
 
-    const filter = audioCtx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.value = 480;
-    filter.connect(masterGain);
-
-    droneFreqs.forEach(({ f, g, type }) => {
+    droneVoices.forEach(({ f, g, type }) => {
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = type;
       osc.frequency.value = f;
       gain.gain.value = g;
       osc.connect(gain);
-      gain.connect(filter);
+      gain.connect(droneFilter);
       osc.start();
       oscNodes.push(osc);
     });
 
-    // Gentle Raga Yaman notes for delicate harp/santoor-like plucks
-    const yamanNotes = [293.66, 329.63, 369.99, 415.30, 440.0, 493.88, 554.37, 587.33];
-    const motif = [0, 2, 4, 5, 4, 2, 1, 0, 4, 6, 7, 5, 4, 2];
+    // Raga Bhupali / Yaman notes in D (Sa Re Ga Pa Dha Sa' Re' Ga')
+    const N = {
+      Sa: 293.66,
+      Re: 329.63,
+      Ga: 369.99,
+      ma: 415.30, // tivra Ma for romantic Yaman color
+      Pa: 440.00,
+      Dha: 493.88,
+      Ni: 554.37,
+      SaH: 587.33,
+      ReH: 659.25
+    };
+
+    // Expressive romantic wedding phrase sequence: [note, beats, glideFrom?]
+    const phrase = [
+      [N.Sa, 2.0, null],
+      [N.Re, 1.5, N.Sa],
+      [N.Ga, 2.5, N.Re],
+      [N.Pa, 2.0, N.Ga],
+      [N.Dha, 1.5, N.Pa],
+      [N.Pa, 2.0, N.Dha],
+      [N.Ga, 2.0, N.Pa],
+      [N.Re, 2.5, N.Ga],
+      [N.Sa, 3.0, N.Re],
+      [N.Ga, 1.5, N.Sa],
+      [N.ma, 1.5, N.Ga],
+      [N.Pa, 2.5, N.ma],
+      [N.Dha, 1.5, N.Pa],
+      [N.Ni, 1.5, N.Dha],
+      [N.SaH, 3.0, N.Ni],
+      [N.ReH, 1.5, N.SaH],
+      [N.SaH, 2.0, N.ReH],
+      [N.Dha, 2.0, N.SaH],
+      [N.Pa, 2.5, N.Dha],
+      [N.Ga, 1.5, N.Pa],
+      [N.Re, 2.0, N.Ga],
+      [N.Sa, 3.5, N.Re]
+    ];
+
+    const beatMs = 760;
     let step = 0;
 
-    function pluckNote() {
-      if (!isPlaying || !audioCtx || !masterGain) return;
-      const now = audioCtx.currentTime;
-      const freq = yamanNotes[motif[step % motif.length]];
-      step += 1;
-
+    function playSantoorPluck(freq, now) {
       const osc = audioCtx.createOscillator();
-      const noteGain = audioCtx.createGain();
-      osc.type = "sine";
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
       osc.frequency.setValueAtTime(freq, now);
-
-      noteGain.gain.setValueAtTime(0.0001, now);
-      noteGain.gain.exponentialRampToValueAtTime(0.075, now + 0.06);
-      noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
-
-      osc.connect(noteGain);
-      noteGain.connect(masterGain);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.042, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.85);
+      osc.connect(gain);
+      gain.connect(masterGain);
       osc.start(now);
-      osc.stop(now + 2.5);
+      osc.stop(now + 1.9);
+    }
+
+    function playBansuriNote(freq, durSec, glideFrom) {
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const filt = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+      const vib = audioCtx.createOscillator();
+      const vibGain = audioCtx.createGain();
+
+      osc.type = "sine";
+      if (glideFrom) {
+        osc.frequency.setValueAtTime(glideFrom, now);
+        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.16);
+      } else {
+        osc.frequency.setValueAtTime(freq, now);
+      }
+
+      // Gentle flute vibrato after attack
+      vib.type = "sine";
+      vib.frequency.value = 5.1;
+      vibGain.gain.setValueAtTime(0.0, now);
+      vibGain.gain.linearRampToValueAtTime(freq * 0.0055, now + 0.35);
+      vib.connect(vibGain);
+      vibGain.connect(osc.frequency);
+
+      filt.type = "lowpass";
+      filt.frequency.value = 1150;
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.11, now + 0.24);
+      gain.gain.setValueAtTime(0.095, now + Math.max(0.3, durSec * 0.65));
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + durSec + 0.45);
+
+      osc.connect(filt);
+      filt.connect(gain);
+      gain.connect(masterGain);
+
+      osc.start(now);
+      vib.start(now);
+      osc.stop(now + durSec + 0.55);
+      vib.stop(now + durSec + 0.55);
+    }
+
+    function scheduleNext() {
+      if (!isPlaying || !audioCtx || !masterGain) return;
+      const [freq, beats, glideFrom] = phrase[step % phrase.length];
+      const durSec = (beats * beatMs) / 1000;
+      const now = audioCtx.currentTime;
+
+      playBansuriNote(freq, durSec, glideFrom);
+      if (step % 2 === 0) {
+        playSantoorPluck(freq, now + 0.04);
+      }
+      if (step % 4 === 0) {
+        playSantoorPluck(N.Pa, now + durSec * 0.5);
+      }
+
+      step += 1;
+      melodyTimer = window.setTimeout(scheduleNext, beats * beatMs);
     }
 
     const now = audioCtx.currentTime;
     masterGain.gain.cancelScheduledValues(now);
     masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-    masterGain.gain.linearRampToValueAtTime(0.18, now + 1.4);
+    masterGain.gain.linearRampToValueAtTime(0.24, now + 1.2);
 
-    pluckNote();
-    chimeTimer = window.setInterval(pluckNote, 2600);
+    scheduleNext();
     usingSynth = true;
   }
 
@@ -144,6 +263,10 @@
     if (chimeTimer) {
       clearInterval(chimeTimer);
       chimeTimer = null;
+    }
+    if (melodyTimer) {
+      clearTimeout(melodyTimer);
+      melodyTimer = null;
     }
     oscNodes.forEach((osc) => {
       try {
@@ -159,6 +282,10 @@
     if (chimeTimer) {
       clearInterval(chimeTimer);
       chimeTimer = null;
+    }
+    if (melodyTimer) {
+      clearTimeout(melodyTimer);
+      melodyTimer = null;
     }
     const now = audioCtx.currentTime;
     masterGain.gain.cancelScheduledValues(now);
