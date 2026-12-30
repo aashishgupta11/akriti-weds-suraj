@@ -21,9 +21,9 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body class="paper-texture">
-    <!-- Optional custom song: save your MP3 to ./assets/wedding-music.mp3 and add src="./assets/wedding-music.mp3" below.
-         Without an MP3, the site plays a gentle built-in Web Audio API ambient tanpura & chime melody. -->
-    <audio id="wedding-audio" loop preload="none"></audio>
+    <!-- Place your MP3 at ./assets/wedding-music.mp3 — it plays automatically when present.
+         If the file is missing, script.js falls back seamlessly to the built-in bansuri & tanpura melody. -->
+    <audio id="wedding-audio" loop preload="none" src="./assets/wedding-music.mp3"></audio>
 
     <!-- ====================================================================
          0. SPLASH / COVER SCREEN (Pre-Open State)
