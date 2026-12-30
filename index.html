@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Akriti &amp; Suraj | Wedding Invitation</title>
+    <meta
+      name="description"
+      content="Om Shri Ganeshaya Namah. Together with their families, Akriti Shrivastav and Er. Suraj Shrivastava warmly invite you to their wedding ceremony on 31 January 2027 (Magh 17, 2083 B.S.) at Gaur-05, Rautahat, Nepal."
+    />
+    <meta name="theme-color" content="#F5EEE6" />
+
+    <!-- Google Fonts matching heirloom stationery aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Pinyon+Script&family=Playball&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="paper-texture">
+    <!-- Optional custom song: save your MP3 to ./assets/wedding-music.mp3 and add src="./assets/wedding-music.mp3" below.
+         Without an MP3, the site plays a gentle built-in Web Audio API ambient tanpura & chime melody. -->
+    <audio id="wedding-audio" loop preload="none"></audio>
+
+    <!-- ====================================================================
+         0. SPLASH / COVER SCREEN (Pre-Open State)
+         ==================================================================== -->
+    <section id="cover-screen" class="cover-screen" aria-label="Wedding Invitation Cover">
+      <img
+        src="./assets/cover-bg.jpg"
+        alt=""
+        class="cover-bg"
+        aria-hidden="true"
+      />
+      <div class="cover-overlay" aria-hidden="true"></div>
+
+      <div class="cover-card">
+        <div class="cover-ganesh-wrap" aria-hidden="true">
+          <!-- Minimal delicate Ganesha / Swastika-free lotus emblem -->
+          <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="15.5" stroke="#C9A24A" stroke-width="0.9" stroke-dasharray="2 2.2" />
+            <path d="M18 7.5C15.5 12 13 14.5 13 18.2C13 21.1 15.2 23.2 18 23.2C20.8 23.2 23 21.1 23 18.2C23 14.5 20.5 12 18 7.5Z" fill="#6B2D35" opacity="0.16" stroke="#6B2D35" stroke-width="1.1" />
+            <path d="M18 11.5C16.6 14.3 15.5 16 15.5 18.2C15.5 19.7 16.6 20.8 18 20.8C19.4 20.8 20.5 19.7 20.5 18.2C20.5 16 19.4 14.3 18 11.5Z" fill="#C9A24A" opacity="0.85" />
+            <path d="M10.5 21.5C12.5 21.5 14.5 23.5 18 26.2C21.5 23.5 23.5 21.5 25.5 21.5" stroke="#6B2D35" stroke-width="1.1" stroke-linecap="round" />
+            <circle cx="18" cy="27.8" r="1.4" fill="#C9A24A" />
+          </svg>
+        </div>
+        <p class="cover-invocation">ॐ श्री गणेशाय नमः</p>
+        <p class="cover-eyebrow-top">Together</p>
+        <p class="cover-eyebrow-sub">With Our Families</p>
+
+        <h1 class="font-script cover-name">Akriti Shrivastav</h1>
+        <p class="font-script cover-and">And</p>
+        <h2 class="font-script cover-name">Er. Suraj Shrivastava</h2>
+
+        <p class="cover-request">
+          Request the pleasure of your company<br />
+          at our wedding ceremony
+        </p>
+
+        <div class="cover-date-lockup" aria-label="Wedding date: Sunday, 31 January 2027, Magh 17, 2083">
+          <span class="cover-date-side">MAGH</span>
+          <span class="cover-date-rule" aria-hidden="true"></span>
+          <div class="cover-date-center">
+            <span class="cover-date-day">SUN</span>
+            <span class="cover-date-num tabular-nums">17</span>
+          </div>
+          <span class="cover-date-rule" aria-hidden="true"></span>
+          <span class="cover-date-side">2083</span>
+        </div>
+
+        <p class="cover-bs-date">31 January 2027</p>
+
+        <p class="cover-venue">Gaur-05, Rautahat</p>
+        <p class="cover-country">Nepal 🇳🇵</p>
+
+        <button id="open-invitation-btn" type="button" class="cover-cta">
+          Open the Invitation
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MAIN INVITATION (Revealed after clicking "Open the Invitation")
+         ==================================================================== -->
+    <main id="invitation-shell" class="invitation-shell paper-texture is-hidden">
+      <!-- Sticky Top Header -->
+      <header class="sticky-header">
+        <span class="header-hashtag">#SurajWedsAkriti</span>
+        <button
+          id="close-to-cover-btn"
+          type="button"
+          class="close-btn"
+          aria-label="Close to cover"
+          title="Return to cover"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </header>
+
+      <!-- ==================================================================
+           SECTION 1: Animated Hands Illustration & Live Countdown Hero
+           ================================================================== -->
+      <section class="hj-root" aria-label="Our Special Day Countdown">
+        <div class="hj-hands-wrap hj-fade hj-f1">
+          <!-- Line-drawn Maroon Groom & Bride Reaching Hands with Mehndi Mandala & Sparkling Rings -->
+          <svg
+            class="hj-hands-svg"
+            viewBox="0 0 580 340"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Illustration of bride and groom hands adorned with mehndi and wedding rings reaching toward each other"
+          >
+            <!-- Soft warm radial halo -->
+            <defs>
+              <radialGradient id="ringGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#D9A23A" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#D9A23A" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="290" cy="176" r="68" fill="url(#ringGlow)" />
+
+            <!-- Groom's Left Hand & Cuff -->
+            <g stroke="#6B2D35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Cuff -->
+              <path d="M10 156 L82 152 C92 152 98 162 96 176 L88 228 C86 240 76 246 66 246 L10 242" fill="#6B2D35" fill-opacity="0.09" />
+              <path d="M74 153 L64 245" stroke-width="1.3" stroke-dasharray="3 4" opacity="0.7" />
+              <circle cx="52" cy="222" r="3.5" fill="#C9A24A" stroke="none" />
+              <!-- Wrist & Palm -->
+              <path d="M94 162 C126 154 168 144 202 146 C220 147 236 152 252 152 L276 153 C286 153 288 168 276 170 L248 172" />
+              <path d="M248 172 C258 172 269 175 268 185 C267 194 256 196 245 196 L228 197" />
+              <path d="M244 196 C251 198 256 205 253 213 C250 221 240 222 228 221 L212 220" />
+              <path d="M228 221 C234 224 236 232 231 238 C226 244 212 243 196 240 C166 235 128 232 90 230" />
+              <!-- Thumb -->
+              <path d="M168 149 C184 128 210 116 226 118 C236 120 236 132 224 140 L206 147" />
+              <!-- Groom's subtle star cuff motif -->
+              <path d="M148 188 L151 196 L159 198 L151 200 L148 208 L145 200 L137 198 L145 196 Z" stroke-width="1.2" fill="#C9A24A" fill-opacity="0.28" />
+              <!-- Groom's wedding ring -->
+              <rect x="234" y="171" width="9" height="24" rx="4" fill="#D9A23A" fill-opacity="0.55" stroke="#8A6420" stroke-width="1.4" />
+            </g>
+
+            <!-- Bride's Right Hand with Swaying Intricate Mehndi Mandala -->
+            <g class="hj-band" stroke="#6B2D35" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Ornate Bangle / Wrist Band -->
+              <path d="M570 156 L498 152 C488 152 482 162 484 176 L492 228 C494 240 504 246 514 246 L570 242" fill="#6B2D35" fill-opacity="0.09" />
+              <path d="M500 153 C496 184 498 216 508 245" stroke="#C9A24A" stroke-width="2.5" />
+              <path d="M510 153 C506 184 508 216 518 245" stroke="#6B2D35" stroke-width="1.6" />
+              <path d="M520 154 C516 184 518 216 528 244" stroke="#C9A24A" stroke-width="2" />
+              <!-- Hand Outline -->
+              <path d="M486 162 C454 154 412 144 378 146 C360 147 344 152 328 152 L302 154 C292 154 291 169 304 171 L332 173" />
+              <path d="M332 173 C322 173 310 176 312 186 C313 195 324 197 335 197 L352 198" />
+              <path d="M336 197 C329 199 324 206 327 214 C330 222 340 223 352 222 L368 221" />
+              <path d="M352 222 C346 225 344 233 349 239 C354 245 368 244 384 241 C414 236 452 232 490 230" />
+              <!-- Thumb -->
+              <path d="M412 149 C396 128 370 116 354 118 C344 120 344 132 356 140 L374 147" />
+
+              <!-- Mehndi Lotus Mandala on Bride's Hand -->
+              <circle cx="422" cy="194" r="24" stroke="#6B2D35" stroke-width="1.2" stroke-dasharray="2 3.4" opacity="0.85" />
+              <circle cx="422" cy="194" r="17" stroke="#6B2D35" stroke-width="1.2" fill="#C9A24A" fill-opacity="0.12" />
+              <circle cx="422" cy="194" r="7" fill="#6B2D35" fill-opacity="0.65" stroke="none" />
+              <circle cx="422" cy="194" r="2.6" fill="#FAF6F0" stroke="none" />
+              <!-- Mandala Petals -->
+              <path d="M422 171 Q428 179 422 186 Q416 179 422 171 Z" stroke-width="1.1" fill="#6B2D35" fill-opacity="0.15" />
+              <path d="M422 217 Q428 209 422 202 Q416 209 422 217 Z" stroke-width="1.1" fill="#6B2D35" fill-opacity="0.15" />
+              <path d="M399 194 Q407 188 414 194 Q407 200 399 194 Z" stroke-width="1.1" fill="#6B2D35" fill-opacity="0.15" />
+              <path d="M445 194 Q437 188 430 194 Q437 200 445 194 Z" stroke-width="1.1" fill="#6B2D35" fill-opacity="0.15" />
+              <!-- Vine & Dot Accents on Fingers -->
+              <path d="M392 176 Q378 168 358 165" stroke-width="1.1" opacity="0.8" />
+              <path d="M390 193 Q374 190 356 188" stroke-width="1.1" opacity="0.8" />
+              <path d="M395 212 Q378 214 364 214" stroke-width="1.1" opacity="0.8" />
+              <circle cx="348" cy="164" r="2" fill="#6B2D35" stroke="none" />
+              <circle cx="346" cy="187" r="2" fill="#6B2D35" stroke="none" />
+              <circle cx="356" cy="213" r="1.8" fill="#6B2D35" stroke="none" />
+              <!-- Wrist henna scallops -->
+              <path d="M482 170 Q470 182 480 194 Q470 206 481 220" stroke-width="1.2" opacity="0.75" />
+
+              <!-- Bride's Sparkling Wedding Ring -->
+              <rect x="336" y="172" width="9" height="24" rx="4" fill="#E6B94F" fill-opacity="0.7" stroke="#8A6420" stroke-width="1.4" />
+              <polygon points="340.5,167 345.5,172 340.5,177 335.5,172" fill="#FFF8EC" stroke="#C9A24A" stroke-width="1.2" />
+            </g>
+
+            <!-- Hanging Floating Heart Above Hands -->
+            <path
+              d="M290 112 C286 105 276 106 276 114 C276 122 290 130 290 130 C290 130 304 122 304 114 C304 106 294 105 290 112 Z"
+              fill="#6B2D35"
+              opacity="0.82"
+            />
+            <circle cx="290" cy="84" r="2.2" fill="#C9A24A" />
+            <line x1="290" y1="88" x2="290" y2="104" stroke="#C9A24A" stroke-width="1" stroke-dasharray="2 3" />
+
+            <!-- Twinkling 4-Point Ring Sparkles -->
+            <g class="hj-sp">
+              <path d="M238 156 L241 164 L249 167 L241 170 L238 178 L235 170 L227 167 L235 164 Z" fill="#D9A23A" />
+              <circle cx="238" cy="167" r="2" fill="#FFFFFF" />
+            </g>
+            <g class="hj-sp hj-sp-2">
+              <path d="M341 148 L344.5 158 L354.5 161.5 L344.5 165 L341 175 L337.5 165 L327.5 161.5 L337.5 158 Z" fill="#D9A23A" />
+              <circle cx="341" cy="161.5" r="2.2" fill="#FFFFFF" />
+            </g>
+            <g class="hj-sp hj-sp-3">
+              <path d="M290 162 L292 167 L297 169 L292 171 L290 176 L288 171 L283 169 L288 167 Z" fill="#C9A24A" />
+              <circle cx="290" cy="169" r="1.4" fill="#FFFFFF" />
+            </g>
+          </svg>
+        </div>
+
+        <h1 class="font-script hj-title hj-fade hj-f2">Our Special Day!</h1>
+        <p class="hj-subtitle hj-fade hj-f2">Counting down to forever</p>
+
+        <!-- Countdown Ticket -->
+        <div class="hj-ticket hj-fade hj-f3" role="timer" aria-live="off" aria-label="Countdown to Wedding Ceremony">
+          <div class="countdown-grid">
+            <div class="countdown-cell">
+              <span id="cd-days" class="countdown-num">0</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-cell">
+              <span id="cd-hours" class="countdown-num">00</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-cell">
+              <span id="cd-mins" class="countdown-num">00</span>
+              <span class="countdown-label">Mins</span>
+            </div>
+            <div class="countdown-cell">
+              <span id="cd-secs" class="countdown-num">00</span>
+              <span class="countdown-label">Secs</span>
+            </div>
+          </div>
+          <div class="hj-ticket-footer">Wedding Ceremony</div>
+        </div>
+
+        <p class="hj-blessing hj-fade hj-f4">
+          “With the heartfelt blessings of our families and the love of our dear ones, we begin a beautiful new chapter together.”
+        </p>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 2: Traditional Invocation & Mandap Showcase
+           ================================================================== -->
+      <section class="hj-cover reveal" aria-label="Wedding Invocation">
+        <div id="petals-cover" class="petals-layer" aria-hidden="true"></div>
+
+        <!-- Swaying Marigold & Mango-Leaf Toran Garland -->
+        <svg class="toran-svg" viewBox="-12 0 424 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Scalloped bead strands -->
+          <path d="M0 10 Q50 48 100 12 Q150 48 200 12 Q250 48 300 12 Q350 48 400 10" stroke="#D9A23A" stroke-width="2.4" stroke-dasharray="1 5.5" stroke-linecap="round" />
+          <path d="M0 16 Q50 58 100 18 Q150 58 200 18 Q250 58 300 18 Q350 58 400 16" stroke="#7A1F30" stroke-width="1.8" stroke-dasharray="1 6" stroke-linecap="round" />
+          <!-- Top Anchor Flowers -->
+          <g>
+            <circle cx="0" cy="12" r="9" fill="#7A1F30" /><circle cx="0" cy="12" r="5" fill="#E6B94F" /><circle cx="0" cy="12" r="2" fill="#5E1A2A" />
+            <circle cx="100" cy="14" r="9" fill="#7A1F30" /><circle cx="100" cy="14" r="5" fill="#E6B94F" /><circle cx="100" cy="14" r="2" fill="#5E1A2A" />
+            <circle cx="200" cy="14" r="10.5" fill="#7A1F30" /><circle cx="200" cy="14" r="6" fill="#E6B94F" /><circle cx="200" cy="14" r="2.4" fill="#5E1A2A" />
+            <circle cx="300" cy="14" r="9" fill="#7A1F30" /><circle cx="300" cy="14" r="5" fill="#E6B94F" /><circle cx="300" cy="14" r="2" fill="#5E1A2A" />
+            <circle cx="400" cy="12" r="9" fill="#7A1F30" /><circle cx="400" cy="12" r="5" fill="#E6B94F" /><circle cx="400" cy="12" r="2" fill="#5E1A2A" />
+          </g>
+          <!-- Hanging Swaying Tassels & Mango Leaves -->
+          <g class="toran-swing">
+            <line x1="50" y1="36" x2="50" y2="66" stroke="#C9A24A" stroke-width="1.3" />
+            <path d="M50 40 C42 48 44 62 50 70 C56 62 58 48 50 40 Z" fill="#D8B26A" opacity="0.85" />
+            <circle cx="50" cy="70" r="5" fill="#7A1F30" />
+            <circle cx="50" cy="70" r="2.2" fill="#E6B94F" />
+          </g>
+          <g class="toran-swing toran-swing-alt">
+            <line x1="150" y1="36" x2="150" y2="74" stroke="#C9A24A" stroke-width="1.3" />
+            <path d="M150 40 C142 50 144 64 150 74 C156 64 158 50 150 40 Z" fill="#D8B26A" opacity="0.85" />
+            <circle cx="150" cy="76" r="5.2" fill="#7A1F30" />
+            <circle cx="150" cy="76" r="2.3" fill="#E6B94F" />
+          </g>
+          <g class="toran-swing toran-swing-slow">
+            <line x1="200" y1="24" x2="200" y2="86" stroke="#C9A24A" stroke-width="1.4" />
+            <path d="M200 32 C190 48 192 68 200 82 C208 68 210 48 200 32 Z" fill="#D9A23A" opacity="0.9" />
+            <circle cx="200" cy="88" r="6.5" fill="#7A1F30" />
+            <circle cx="200" cy="88" r="3" fill="#E6B94F" />
+          </g>
+          <g class="toran-swing toran-swing-alt">
+            <line x1="250" y1="36" x2="250" y2="74" stroke="#C9A24A" stroke-width="1.3" />
+            <path d="M250 40 C242 50 244 64 250 74 C256 64 258 50 250 40 Z" fill="#D8B26A" opacity="0.85" />
+            <circle cx="250" cy="76" r="5.2" fill="#7A1F30" />
+            <circle cx="250" cy="76" r="2.3" fill="#E6B94F" />
+          </g>
+          <g class="toran-swing">
+            <line x1="350" y1="36" x2="350" y2="66" stroke="#C9A24A" stroke-width="1.3" />
+            <path d="M350 40 C342 48 344 62 350 70 C356 62 358 48 350 40 Z" fill="#D8B26A" opacity="0.85" />
+            <circle cx="350" cy="70" r="5" fill="#7A1F30" />
+            <circle cx="350" cy="70" r="2.2" fill="#E6B94F" />
+          </g>
+        </svg>
+
+        <p class="invocation-sanskrit">Om Shri Ganeshaya Namah</p>
+        <h2 class="shubh-vivah">शुभ विवाह</h2>
+
+        <!-- Ornamental Gold & Maroon Divider -->
+        <svg class="ornament-divider" viewBox="0 0 200 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="6" y1="12" x2="78" y2="12" stroke="#C9A24A" stroke-width="1" />
+          <line x1="122" y1="12" x2="194" y2="12" stroke="#C9A24A" stroke-width="1" />
+          <polygon points="86,12 90,8 94,12 90,16" fill="#C9A24A" />
+          <circle cx="100" cy="12" r="5.5" fill="#6B2D35" stroke="#C9A24A" stroke-width="1.2" />
+          <circle cx="100" cy="12" r="2" fill="#FAF6F0" />
+          <polygon points="106,12 110,8 114,12 110,16" fill="#C9A24A" />
+        </svg>
+
+        <p class="invite-lead">
+          Together with their families, we joyfully invite you to the wedding of
+        </p>
+
+        <h2 class="font-script couple-script-heading">
+          <span>Akriti</span>
+          <span class="amp-gold">&amp;</span>
+          <span>Suraj</span>
+        </h2>
+
+        <p class="wedding-date-line">SUNDAY · 31 JANUARY 2027</p>
+        <p class="wedding-bs-line">Magh 17, 2083 B.S.</p>
+
+        <div class="mandap-stage">
+          <!-- Custom Heirloom Vector Illustration: Bride & Groom under Ornate Scalloped Mandap Arch -->
+          <svg
+            class="mandap-svg"
+            viewBox="0 0 420 470"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Traditional illustration of bride Akriti and groom Suraj exchanging marigold garlands under an ornate scalloped wedding mandap"
+          >
+            <defs>
+              <radialGradient id="mandapHalo" cx="50%" cy="46%" r="52%">
+                <stop offset="0%" stop-color="#E6B94F" stop-opacity="0.22" />
+                <stop offset="65%" stop-color="#D9A23A" stop-opacity="0.06" />
+                <stop offset="100%" stop-color="#F5EEE6" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="archGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6B2D35" />
+                <stop offset="100%" stop-color="#4E1F25" />
+              </linearGradient>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#E6B94F" />
+                <stop offset="50%" stop-color="#C9A24A" />
+                <stop offset="100%" stop-color="#9A742B" />
+              </linearGradient>
+              <linearGradient id="lehengaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7A1F30" />
+                <stop offset="100%" stop-color="#531722" />
+              </linearGradient>
+              <linearGradient id="sherwaniGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FCF8F1" />
+                <stop offset="100%" stop-color="#EAE0D2" />
+              </linearGradient>
+              <linearGradient id="leafGradL" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8FA189" />
+                <stop offset="100%" stop-color="#5C7058" />
+              </linearGradient>
+              <linearGradient id="leafGradR" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8FA189" />
+                <stop offset="100%" stop-color="#5C7058" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft Warm Back Halo -->
+            <ellipse cx="210" cy="242" rx="175" ry="190" fill="url(#mandapHalo)" />
+
+            <!-- Decorative Banana / Palm Leaves Behind Arch (Left) -->
+            <g opacity="0.82">
+              <path d="M56 390 C18 330 8 240 42 162 C68 210 74 300 66 390 Z" fill="url(#leafGradL)" />
+              <path d="M48 390 C10 365 2 318 14 274 C38 296 52 342 56 390 Z" fill="#6F836A" opacity="0.85" />
+              <path d="M42 162 L58 386" stroke="#D9E0D3" stroke-width="1" opacity="0.55" />
+              <path d="M22 252 Q42 260 54 272" stroke="#D9E0D3" stroke-width="0.8" opacity="0.45" />
+              <path d="M24 294 Q42 302 56 314" stroke="#D9E0D3" stroke-width="0.8" opacity="0.45" />
+              <path d="M28 334 Q44 342 56 352" stroke="#D9E0D3" stroke-width="0.8" opacity="0.45" />
+            </g>
+
+            <!-- Decorative Banana / Palm Leaves Behind Arch (Right) -->
+            <g opacity="0.82">
+              <path d="M364 390 C402 330 412 240 378 162 C352 210 346 300 354 390 Z" fill="url(#leafGradR)" />
+              <path d="M372 390 C410 365 418 318 406 274 C382 296 368 342 364 390 Z" fill="#6F836A" opacity="0.85" />
+              <path d="M378 162 L362 386" stroke="#D9E0D3" stroke-width="1" opacity="0.55" />
+              <path d="M398 252 Q378 260 366 272" stroke="#D9E0D3" stroke-width="0.8" opacity="0.45" />
+              <path d="M396 294 Q378 302 364 314" stroke="#D9E0D3" stroke-width="0.8" opacity="0.45" />
+              <path d="M392 334 Q376 342 364 352" stroke="#D9E0D3" stroke-width="0.8" opacity="0.45" />
+            </g>
+
+            <!-- Mandap Pillars & Base Pedestal -->
+            <rect x="64" y="138" width="18" height="278" rx="4" fill="url(#archGrad)" />
+            <rect x="338" y="138" width="18" height="278" rx="4" fill="url(#archGrad)" />
+            <!-- Gold rings on pillars -->
+            <rect x="61" y="160" width="24" height="7" rx="3" fill="url(#goldGrad)" />
+            <rect x="61" y="250" width="24" height="6" rx="3" fill="url(#goldGrad)" />
+            <rect x="61" y="392" width="24" height="8" rx="3" fill="url(#goldGrad)" />
+            <rect x="335" y="160" width="24" height="7" rx="3" fill="url(#goldGrad)" />
+            <rect x="335" y="250" width="24" height="6" rx="3" fill="url(#goldGrad)" />
+            <rect x="335" y="392" width="24" height="8" rx="3" fill="url(#goldGrad)" />
+
+            <!-- Inner Scalloped Palace Arch Frame -->
+            <path
+              d="M82 414 L82 192 C82 146 106 118 134 114 C146 86 176 62 210 44 C244 62 274 86 286 114 C314 118 338 146 338 192 L338 414 Z"
+              fill="#FAF6F0"
+              stroke="url(#goldGrad)"
+              stroke-width="2.6"
+            />
+            <!-- Delicate inner dotted arch outline -->
+            <path
+              d="M92 406 L92 194 C92 152 114 126 141 122 C152 96 179 74 210 56 C241 74 268 96 279 122 C306 126 328 152 328 194 L328 406"
+              stroke="#6B2D35"
+              stroke-width="1"
+              stroke-dasharray="2.2 4"
+              opacity="0.45"
+            />
+
+            <!-- Top Kalash / Dome Finial -->
+            <path d="M52 138 C52 72 136 46 210 26 C284 46 368 72 368 138 L348 138 C328 96 276 74 210 52 C144 74 92 96 72 138 Z" fill="url(#archGrad)" />
+            <path d="M50 138 L370 138" stroke="url(#goldGrad)" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="210" cy="21" r="6" fill="url(#goldGrad)" />
+            <path d="M210 8 L210 16" stroke="#C9A24A" stroke-width="2" stroke-linecap="round" />
+
+            <!-- Scalloped Canopy Marigold Drape -->
+            <path
+              d="M84 140 Q116 172 147 140 Q178 172 210 140 Q242 172 273 140 Q304 172 336 140"
+              stroke="#D9A23A"
+              stroke-width="5.5"
+              stroke-linecap="round"
+              opacity="0.92"
+            />
+            <path
+              d="M84 140 Q116 172 147 140 Q178 172 210 140 Q242 172 273 140 Q304 172 336 140"
+              stroke="#7A1F30"
+              stroke-width="2"
+              stroke-dasharray="2 7"
+              stroke-linecap="round"
+            />
+
+            <!-- Hanging Floral Tassels & Brass Bells -->
+            <g>
+              <!-- Leftmost -->
+              <line x1="115" y1="156" x2="115" y2="218" stroke="#C9A24A" stroke-width="1.2" />
+              <circle cx="115" cy="176" r="4" fill="#E6B94F" />
+              <circle cx="115" cy="194" r="4" fill="#E6B94F" />
+              <circle cx="115" cy="210" r="4.5" fill="#7A1F30" />
+              <path d="M109 224 C109 216 121 216 121 224 Z" fill="url(#goldGrad)" />
+              <!-- Inner Left -->
+              <line x1="147" y1="146" x2="147" y2="196" stroke="#C9A24A" stroke-width="1.1" />
+              <circle cx="147" cy="168" r="3.6" fill="#E6B94F" />
+              <circle cx="147" cy="186" r="4.2" fill="#7A1F30" />
+              <circle cx="147" cy="198" r="3" fill="#D9A23A" />
+              <!-- Center -->
+              <line x1="210" y1="144" x2="210" y2="178" stroke="#C9A24A" stroke-width="1.2" />
+              <circle cx="210" cy="162" r="4" fill="#E6B94F" />
+              <path d="M203 186 C203 176 217 176 217 186 Z" fill="url(#goldGrad)" />
+              <circle cx="210" cy="189" r="2.2" fill="#7A1F30" />
+              <!-- Inner Right -->
+              <line x1="273" y1="146" x2="273" y2="196" stroke="#C9A24A" stroke-width="1.1" />
+              <circle cx="273" cy="168" r="3.6" fill="#E6B94F" />
+              <circle cx="273" cy="186" r="4.2" fill="#7A1F30" />
+              <circle cx="273" cy="198" r="3" fill="#D9A23A" />
+              <!-- Rightmost -->
+              <line x1="305" y1="156" x2="305" y2="218" stroke="#C9A24A" stroke-width="1.2" />
+              <circle cx="305" cy="176" r="4" fill="#E6B94F" />
+              <circle cx="305" cy="194" r="4" fill="#E6B94F" />
+              <circle cx="305" cy="210" r="4.5" fill="#7A1F30" />
+              <path d="M299 224 C299 216 311 216 311 224 Z" fill="url(#goldGrad)" />
+            </g>
+
+            <!-- Delicate Mandala Halo behind the Couple -->
+            <circle cx="210" cy="252" r="56" stroke="#C9A24A" stroke-width="1" stroke-dasharray="2 3.5" opacity="0.55" />
+            <circle cx="210" cy="252" r="46" stroke="#6B2D35" stroke-width="0.7" opacity="0.22" />
+
+            <!-- ===== BRIDE (Left) — Akriti ===== -->
+            <g>
+              <!-- Sheer Draped Dupatta behind back -->
+              <path d="M164 218 C142 232 132 276 130 330 C138 326 150 318 158 308 Z" fill="#8E2B3C" opacity="0.32" />
+              <!-- Bridal Lehenga Skirt -->
+              <path d="M160 302 L192 302 L206 410 L132 410 C136 370 146 334 160 302 Z" fill="url(#lehengaGrad)" />
+              <!-- Gold Zari Border & Vertical Pleats on Lehenga -->
+              <path d="M134 398 L205 398" stroke="url(#goldGrad)" stroke-width="5.5" />
+              <path d="M135 388 L204 388" stroke="#E6B94F" stroke-width="1.3" stroke-dasharray="3 3.5" opacity="0.85" />
+              <path d="M168 308 L150 395 M176 308 L170 395 M184 308 L190 395" stroke="#C9A24A" stroke-width="0.9" opacity="0.5" />
+              <!-- Choli / Blouse -->
+              <path d="M162 270 C166 264 186 264 191 270 L194 302 L159 302 Z" fill="#7A1F30" />
+              <path d="M161 300 L193 300" stroke="#E6B94F" stroke-width="2" />
+              <!-- Draped Dupatta over Head & Shoulder -->
+              <path d="M150 242 C148 214 176 206 188 228 C186 244 174 268 188 294 L160 288 C152 272 150 258 150 242 Z" fill="#7A1F30" opacity="0.94" />
+              <path d="M151 238 C154 218 175 210 185 224" stroke="#E6B94F" stroke-width="2.2" fill="none" />
+              <!-- Hair -->
+              <path d="M160 238 C160 220 182 218 186 232 C180 228 168 232 162 246 Z" fill="#2A1719" />
+              <!-- Bride Face (Profile looking right toward Groom) -->
+              <path d="M166 234 C174 232 184 236 186 247 C187 254 182 262 174 263 C168 263 164 256 164 246 Z" fill="#E8BE9E" />
+              <rect x="171" y="261" width="9" height="8" rx="3" fill="#E8BE9E" />
+              <!-- Maang Tikka, Bindi & Eye -->
+              <circle cx="183" cy="240" r="1.6" fill="#E6B94F" />
+              <circle cx="184" cy="245" r="1" fill="#7A1F30" />
+              <path d="M178 247 Q181 249 183 247" stroke="#3B1D1E" stroke-width="1.1" stroke-linecap="round" />
+              <!-- Jhumka & Nath -->
+              <circle cx="168" cy="252" r="2.2" fill="#E6B94F" />
+              <circle cx="186" cy="252" r="2.1" stroke="#E6B94F" stroke-width="0.9" fill="none" />
+              <!-- Gold Necklace -->
+              <path d="M169 266 Q178 274 186 266" stroke="#E6B94F" stroke-width="2" fill="none" />
+              <!-- Arms Holding Garland -->
+              <path d="M180 276 Q196 284 210 274" stroke="#E8BE9E" stroke-width="6.5" stroke-linecap="round" />
+              <path d="M196 280 L200 276" stroke="#7A1F30" stroke-width="3" />
+              <path d="M201 279 L204 274" stroke="#E6B94F" stroke-width="2" />
+            </g>
+
+            <!-- ===== GROOM (Right) — Suraj ===== -->
+            <g>
+              <!-- Sherwani Body -->
+              <path d="M226 266 C234 260 258 260 264 272 L276 356 L220 356 Z" fill="url(#sherwaniGrad)" stroke="#C9A24A" stroke-width="1" />
+              <!-- Churidar Trousers -->
+              <path d="M226 356 L246 356 L244 410 L226 410 Z" fill="#EFE6D8" />
+              <path d="M250 356 L270 356 L268 410 L252 410 Z" fill="#EAE0D1" />
+              <!-- Sherwani Front Gold Seam & Buttons -->
+              <line x1="238" y1="268" x2="238" y2="352" stroke="#C9A24A" stroke-width="1.3" />
+              <circle cx="238" cy="284" r="1.4" fill="#C9A24A" />
+              <circle cx="238" cy="298" r="1.4" fill="#C9A24A" />
+              <circle cx="238" cy="312" r="1.4" fill="#C9A24A" />
+              <!-- Maroon Embroidered Stole / Dupatta -->
+              <path d="M229 266 C224 294 218 328 216 364 L228 364 C232 328 238 294 242 266 Z" fill="#6B2D35" />
+              <path d="M254 266 C262 290 272 322 276 352 L266 356 C260 326 252 294 246 266 Z" fill="#6B2D35" />
+              <path d="M216 361 L228 361" stroke="#E6B94F" stroke-width="2.5" />
+              <!-- Neck & Face (Profile looking left toward Bride) -->
+              <rect x="237" y="256" width="11" height="10" rx="3" fill="#DCA986" />
+              <path d="M254 231 C244 229 233 234 232 246 C231 255 238 261 246 260 C252 259 256 252 256 242 Z" fill="#DCA986" />
+              <!-- Groom Eye & Subtle Smile -->
+              <path d="M235 245 Q238 247 241 245" stroke="#3B1D1E" stroke-width="1.1" stroke-linecap="round" />
+              <path d="M233 253 Q236 255 239 253" stroke="#7A3E36" stroke-width="0.9" stroke-linecap="round" />
+              <!-- Royal Maroon & Gold Safa (Turban) + Kalgi Plume -->
+              <path d="M229 237 C226 218 244 209 258 216 C268 221 268 235 256 242 C248 236 238 234 229 237 Z" fill="#6B2D35" />
+              <path d="M230 227 Q246 220 264 228" stroke="#E6B94F" stroke-width="2.2" fill="none" />
+              <circle cx="240" cy="222" r="3" fill="#E6B94F" />
+              <path d="M240 219 Q234 206 242 200 Q246 208 241 219 Z" fill="#FAF6F0" stroke="#C9A24A" stroke-width="0.9" />
+              <!-- Groom Arm Holding Garland -->
+              <path d="M248 278 Q228 288 212 276" stroke="#FAF6F0" stroke-width="8" stroke-linecap="round" />
+              <circle cx="211" cy="275" r="3.4" fill="#DCA986" />
+            </g>
+
+            <!-- ===== Marigold & Jasmine Varmala Garlands ===== -->
+            <g>
+              <path
+                d="M180 268 Q195 304 210 278"
+                stroke="#E6B94F"
+                stroke-width="6.5"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <path
+                d="M180 268 Q195 304 210 278"
+                stroke="#C47F2C"
+                stroke-width="2"
+                stroke-dasharray="2 5"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <path
+                d="M210 275 Q225 304 240 268"
+                stroke="#FAF6F0"
+                stroke-width="5.5"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <path
+                d="M210 275 Q225 304 240 268"
+                stroke="#7A1F30"
+                stroke-width="2.2"
+                stroke-dasharray="2 6"
+                stroke-linecap="round"
+                fill="none"
+              />
+            </g>
+
+            <!-- Small Glowing Diyas on Pedestal Base -->
+            <g>
+              <ellipse cx="114" cy="408" rx="9" ry="4" fill="#C47F2C" />
+              <path d="M114 395 C110 400 111 405 114 406 C117 405 118 400 114 395 Z" fill="#E6B94F" />
+              <circle cx="114" cy="401" r="2" fill="#FFF8EC" />
+
+              <ellipse cx="306" cy="408" rx="9" ry="4" fill="#C47F2C" />
+              <path d="M306 395 C302 400 303 405 306 406 C309 405 310 400 306 395 Z" fill="#E6B94F" />
+              <circle cx="306" cy="401" r="2" fill="#FFF8EC" />
+            </g>
+
+            <!-- Grounded Floor Platform -->
+            <rect x="44" y="414" width="332" height="10" rx="5" fill="url(#archGrad)" />
+            <rect x="34" y="424" width="352" height="7" rx="3.5" fill="url(#goldGrad)" opacity="0.88" />
+            <!-- Soft Marigold Scatter on Stage -->
+            <circle cx="102" cy="412" r="3" fill="#E6B94F" />
+            <circle cx="130" cy="412" r="2.2" fill="#7A1F30" />
+            <circle cx="290" cy="412" r="2.2" fill="#7A1F30" />
+            <circle cx="318" cy="412" r="3" fill="#E6B94F" />
+
+            <!-- Gentle Ambient Sparkles -->
+            <g class="hj-sp">
+              <path d="M142 114 L144 120 L150 122 L144 124 L142 130 L140 124 L134 122 L140 120 Z" fill="#D9A23A" opacity="0.85" />
+            </g>
+            <g class="hj-sp hj-sp-2">
+              <path d="M278 112 L280 118 L286 120 L280 122 L278 128 L276 122 L270 120 L276 118 Z" fill="#D9A23A" opacity="0.85" />
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 3: Bride & Groom / Families Arch Card
+           ================================================================== -->
+      <section class="fam-root reveal" aria-label="Families of the Bride and Groom">
+        <div id="petals-families" class="petals-layer" aria-hidden="true"></div>
+
+        <div class="fam-arch">
+          <!-- Inner Arch Toran -->
+          <svg class="toran-svg" viewBox="0 0 360 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M10 10 Q90 48 180 12 Q270 48 350 10" stroke="#D9A23A" stroke-width="2" stroke-dasharray="1 5.5" stroke-linecap="round" />
+            <path d="M10 16 Q90 56 180 18 Q270 56 350 16" stroke="#7A1F30" stroke-width="1.4" stroke-dasharray="1 6" stroke-linecap="round" />
+            <circle cx="180" cy="14" r="8" fill="#7A1F30" /><circle cx="180" cy="14" r="4.4" fill="#E6B94F" /><circle cx="180" cy="14" r="1.9" fill="#5E1A2A" />
+            <g class="toran-swing">
+              <line x1="90" y1="34" x2="90" y2="58" stroke="#C9A24A" stroke-width="1.2" />
+              <circle cx="90" cy="61" r="4.6" fill="#7A1F30" /><circle cx="90" cy="61" r="2" fill="#E6B94F" />
+            </g>
+            <g class="toran-swing toran-swing-alt">
+              <line x1="270" y1="34" x2="270" y2="58" stroke="#C9A24A" stroke-width="1.2" />
+              <circle cx="270" cy="61" r="4.6" fill="#7A1F30" /><circle cx="270" cy="61" r="2" fill="#E6B94F" />
+            </g>
+          </svg>
+
+          <h2 class="fam-heading">With the blessings of our families</h2>
+
+          <svg class="ornament-divider" viewBox="0 0 200 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="12" y1="12" x2="78" y2="12" stroke="#C9A24A" stroke-width="1" />
+            <line x1="122" y1="12" x2="188" y2="12" stroke="#C9A24A" stroke-width="1" />
+            <polygon points="86,12 90,8 94,12 90,16" fill="#C9A24A" />
+            <circle cx="100" cy="12" r="5" fill="#6B2D35" stroke="#C9A24A" stroke-width="1.2" />
+            <circle cx="100" cy="12" r="1.8" fill="#FAF6F0" />
+            <polygon points="106,12 110,8 114,12 110,16" fill="#C9A24A" />
+          </svg>
+
+          <div class="fam-stack">
+            <!-- Bride Side Card -->
+            <article class="profile-card">
+              <svg class="medallion-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="15" fill="#7A1F30" />
+                <circle cx="18" cy="18" r="10.5" fill="#D9A23A" />
+                <circle cx="18" cy="18" r="6.5" fill="#F5EEE6" />
+                <circle cx="18" cy="18" r="3.4" fill="#5E1A2A" />
+              </svg>
+              <span class="profile-role">The Bride</span>
+              <h3 class="profile-name">Akriti Shrivastav</h3>
+              <span class="profile-relation">Daughter of</span>
+              <p class="profile-parents">
+                Shri Mohan Kumar Shrivastav<br />
+                &amp; Ragani Shrivastav
+              </p>
+              <div class="profile-location">
+                Gaur-05, Rautahat, Nepal 🇳🇵
+              </div>
+            </article>
+
+            <!-- Golden '&' Connector -->
+            <div class="fam-connector" aria-hidden="true">
+              <span class="fam-connector-line"></span>
+              <span class="fam-connector-badge">&amp;</span>
+              <span class="fam-connector-line right"></span>
+            </div>
+
+            <!-- Groom Side Card -->
+            <article class="profile-card">
+              <svg class="medallion-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="15" fill="#7A1F30" />
+                <circle cx="18" cy="18" r="10.5" fill="#D9A23A" />
+                <circle cx="18" cy="18" r="6.5" fill="#F5EEE6" />
+                <circle cx="18" cy="18" r="3.4" fill="#5E1A2A" />
+              </svg>
+              <span class="profile-role">The Groom</span>
+              <h3 class="profile-name">Er. Suraj Shrivastava</h3>
+              <span class="profile-relation">Son of</span>
+              <p class="profile-parents">
+                Shri Rakesh Chandra Shrivastava<br />
+                &amp; Chanda Devi
+              </p>
+              <div class="profile-location">
+                Jagiraha Bijabani, Ghodasahan, India 🇮🇳
+              </div>
+            </article>
+          </div>
+
+          <div class="fam-bottom-bar" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 4: "The celebrations" Dual-Rail Timeline
+           ================================================================== -->
+      <section class="celebrations-section" aria-label="Wedding Program Schedule">
+        <div id="petals-celebrations" class="petals-layer" aria-hidden="true"></div>
+
+        <div class="celebrations-inner">
+          <h2 class="font-script celebrations-heading reveal">The celebrations</h2>
+
+          <div class="timeline-wrap">
+            <!-- Left & Right Continuous Maroon Rails -->
+            <div class="rail rail-left" aria-hidden="true">
+              <span class="rail-leaf"></span>
+            </div>
+            <div class="rail rail-right" aria-hidden="true">
+              <span class="rail-leaf"></span>
+            </div>
+
+            <div class="timeline-list">
+              <!-- Event 1: Puja Matkor -->
+              <article class="event-row reveal">
+                <span class="rail-heart left" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                  </svg>
+                </span>
+                <span class="rail-heart right" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                  </svg>
+                </span>
+                <div class="event-top">
+                  <h3 class="event-title">Puja Matkor</h3>
+                  <span class="event-time">29 Jan 2027</span>
+                </div>
+                <div class="event-bottom">
+                  <span class="event-bs">Magh 15, 2083</span>
+                  <span class="event-day">Friday</span>
+                </div>
+              </article>
+
+              <!-- Event 2: Haldi & Mehendi -->
+              <article class="event-row reveal">
+                <span class="rail-heart left" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                  </svg>
+                </span>
+                <span class="rail-heart right" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                  </svg>
+                </span>
+                <div class="event-top">
+                  <h3 class="event-title">Haldi &amp; Mehendi</h3>
+                  <span class="event-time">30 Jan 2027</span>
+                </div>
+                <div class="event-bottom">
+                  <span class="event-bs">Magh 16, 2083</span>
+                  <span class="event-day">Saturday</span>
+                </div>
+              </article>
+
+              <!-- Event 3: Priti Bhoj -->
+              <article class="event-row reveal">
+                <span class="rail-heart left" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                  </svg>
+                </span>
+                <span class="rail-heart right" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                  </svg>
+                </span>
+                <div class="event-top">
+                  <h3 class="event-title">Priti Bhoj</h3>
+                  <span class="event-time">Starts from 3:00 pm</span>
+                </div>
+                <div class="event-bottom">
+                  <span class="event-bs">Magh 16, 2083</span>
+                  <span class="event-day">Saturday</span>
+                </div>
+                <div class="event-eng-date">30 Jan 2027</div>
+                <p class="event-note">From our own residence</p>
+              </article>
+
+              <!-- Event 4: Marriage -->
+              <article class="event-row reveal">
+                <span class="rail-heart left" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                  </svg>
+                </span>
+                <span class="rail-heart right" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                  </svg>
+                </span>
+                <div class="event-top">
+                  <h3 class="event-title">Marriage</h3>
+                  <span class="event-time">31 Jan 2027</span>
+                </div>
+                <div class="event-bottom">
+                  <span class="event-bs">Magh 17, 2083</span>
+                  <span class="event-day">Sunday</span>
+                </div>
+                <p class="event-note">Shubha Bibaha Ceremony</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 5: Venue & Location
+           ================================================================== -->
+      <section class="location-section reveal" aria-label="Venue and Location">
+        <svg class="ornament-divider" viewBox="0 0 200 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="6" y1="12" x2="78" y2="12" stroke="#C9A24A" stroke-width="1" />
+          <line x1="122" y1="12" x2="194" y2="12" stroke="#C9A24A" stroke-width="1" />
+          <polygon points="86,12 90,8 94,12 90,16" fill="#C9A24A" />
+          <circle cx="100" cy="12" r="5.5" fill="#6B2D35" stroke="#C9A24A" stroke-width="1.2" />
+          <circle cx="100" cy="12" r="2" fill="#FAF6F0" />
+          <polygon points="106,12 110,8 114,12 110,16" fill="#C9A24A" />
+        </svg>
+
+        <p class="location-eyebrow">Venue &amp; Location</p>
+        <h2 class="font-script location-heading">The Location</h2>
+
+        <div class="location-card">
+          <div class="pin-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+
+          <h3 class="location-venue">Gaur-05, Rautahat</h3>
+          <p class="location-city">Nepal 🇳🇵</p>
+          <p class="location-note">
+            Priti Bhoj starts from 3:00 pm from our own residence. All wedding ceremonies (Puja Matkor, Haldi &amp; Mehendi, Priti Bhoj &amp; Marriage) will be celebrated here.
+          </p>
+
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Gaur-05,+Rautahat,+Nepal"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="directions-btn"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="3 11 22 2 13 21 11 13 3 11" />
+            </svg>
+            Get Directions
+          </a>
+        </div>
+
+        <svg class="ornament-divider small location-divider-bottom" viewBox="0 0 200 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="12" y1="12" x2="78" y2="12" stroke="#C9A24A" stroke-width="1" />
+          <line x1="122" y1="12" x2="188" y2="12" stroke="#C9A24A" stroke-width="1" />
+          <polygon points="86,12 90,8 94,12 90,16" fill="#C9A24A" />
+          <circle cx="100" cy="12" r="4.8" fill="#6B2D35" stroke="#C9A24A" stroke-width="1.2" />
+          <circle cx="100" cy="12" r="1.8" fill="#FAF6F0" />
+          <polygon points="106,12 110,8 114,12 110,16" fill="#C9A24A" />
+        </svg>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 6: Footer
+           ================================================================== -->
+      <footer class="foot-root reveal">
+        <div id="petals-footer" class="petals-layer" aria-hidden="true"></div>
+
+        <!-- Footer Toran -->
+        <svg class="toran-svg" viewBox="0 0 400 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 10 Q50 44 100 12 Q150 44 200 12 Q250 44 300 12 Q350 44 400 10" stroke="#D9A23A" stroke-width="2.2" stroke-dasharray="1 5.5" stroke-linecap="round" />
+          <path d="M0 16 Q50 52 100 18 Q150 52 200 18 Q250 52 300 18 Q350 52 400 16" stroke="#7A1F30" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round" />
+          <circle cx="100" cy="13" r="8" fill="#7A1F30" /><circle cx="100" cy="13" r="4.5" fill="#E6B94F" /><circle cx="100" cy="13" r="1.9" fill="#5E1A2A" />
+          <circle cx="200" cy="13" r="9.5" fill="#7A1F30" /><circle cx="200" cy="13" r="5.2" fill="#E6B94F" /><circle cx="200" cy="13" r="2.2" fill="#5E1A2A" />
+          <circle cx="300" cy="13" r="8" fill="#7A1F30" /><circle cx="300" cy="13" r="4.5" fill="#E6B94F" /><circle cx="300" cy="13" r="1.9" fill="#5E1A2A" />
+          <g class="toran-swing">
+            <line x1="200" y1="22" x2="200" y2="70" stroke="#C9A24A" stroke-width="1.3" />
+            <circle cx="200" cy="73" r="5.5" fill="#7A1F30" /><circle cx="200" cy="73" r="2.4" fill="#E6B94F" />
+          </g>
+        </svg>
+
+        <svg class="ornament-divider small" viewBox="0 0 200 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="12" y1="12" x2="78" y2="12" stroke="#C9A24A" stroke-width="1" />
+          <line x1="122" y1="12" x2="188" y2="12" stroke="#C9A24A" stroke-width="1" />
+          <polygon points="86,12 90,8 94,12 90,16" fill="#C9A24A" />
+          <circle cx="100" cy="12" r="4.8" fill="#6B2D35" stroke="#C9A24A" stroke-width="1.2" />
+          <circle cx="100" cy="12" r="1.8" fill="#FAF6F0" />
+          <polygon points="106,12 110,8 114,12 110,16" fill="#C9A24A" />
+        </svg>
+
+        <p class="foot-quote-ne">
+          हजुरको उपस्थिति नै हाम्रा लागि सबैभन्दा ठूलो उपहार हुनेछ।
+        </p>
+        <p class="foot-quote-en">
+          Your presence will be the greatest gift to us.
+        </p>
+
+        <div class="foot-signature">
+          <span class="font-script foot-sign-name">Akriti</span>
+          <span class="foot-sign-amp">&amp;</span>
+          <span class="font-script foot-sign-name">Suraj</span>
+        </div>
+
+        <p class="foot-hashtag">#SurajWedsAkriti</p>
+
+        <svg class="ornament-divider small" viewBox="0 0 200 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="18" y1="12" x2="78" y2="12" stroke="#C9A24A" stroke-width="1" />
+          <line x1="122" y1="12" x2="182" y2="12" stroke="#C9A24A" stroke-width="1" />
+          <polygon points="86,12 90,8 94,12 90,16" fill="#C9A24A" />
+          <circle cx="100" cy="12" r="4.5" fill="#6B2D35" stroke="#C9A24A" stroke-width="1.2" />
+          <circle cx="100" cy="12" r="1.7" fill="#FAF6F0" />
+          <polygon points="106,12 110,8 114,12 110,16" fill="#C9A24A" />
+        </svg>
+      </footer>
+    </main>
+
+    <!-- Floating Music Toggle Pill (Bottom-Left) -->
+    <button
+      id="music-toggle-btn"
+      type="button"
+      class="music-toggle is-muted is-hidden"
+      aria-label="Play wedding music"
+    >
+      <svg id="music-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+        <line x1="22" y1="9" x2="16" y2="15" />
+        <line x1="16" y1="9" x2="22" y2="15" />
+      </svg>
+      <svg id="music-icon-on" class="is-hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+        <path d="M16 9a5 5 0 0 1 0 6" />
+        <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+      </svg>
+      <span id="music-eq-bars" class="eq-bars is-hidden" aria-hidden="true">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </span>
+      <span id="music-toggle-label" class="music-label">Music Off</span>
+    </button>
+
+    <!-- Floating Back to Top Button (Bottom-Right) -->
+    <button
+      id="back-to-top-btn"
+      type="button"
+      class="back-to-top"
+      aria-label="Scroll back to top"
+      title="Back to top"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m5 12 7-7 7 7" />
+        <path d="M12 19V5" />
+      </svg>
+    </button>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
